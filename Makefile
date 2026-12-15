@@ -8,6 +8,5 @@ TWEAK_NAME = DualPane
 DualPane_FILES = Tweak.xm DP/DPSplitContainerView.m
 DualPane_CFLAGS = -fobjc-arc -Wno-deprecated-declarations
 DualPane_FRAMEWORKS = UIKit
-DualPane_PRIVATE_FRAMEWORKS = CarPlay
 
 include $(THEOS_MAKE_PATH)/tweak.mk
