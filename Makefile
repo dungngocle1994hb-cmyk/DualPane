@@ -8,5 +8,6 @@ TWEAK_NAME = DualPane
 DualPane_FILES = Tweak.xm DP/DPSplitContainerView.m
 DualPane_CFLAGS = -fobjc-arc -Wno-deprecated-declarations
 DualPane_FRAMEWORKS = UIKit
+INSTALL_TARGET_PROCESSES = SpringBoard
 
 include $(THEOS_MAKE_PATH)/tweak.mk
