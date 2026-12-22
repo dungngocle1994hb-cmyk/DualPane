@@ -1,9 +1,9 @@
-Package: com.dungngocle.dualpane
-Name: DualPane
-Version: 0.1.0
+Package: com.dung.carsplit
+Name: Dung CarSplit
+Version: 0.2.0
 Architecture: iphoneos-arm64
-Description: Experimental CarPlay split-pane framework for iOS 15.
-Maintainer: DualPane Project
+Description: Experimental CarPlay split-screen research prototype for iOS 15 rootless.
+Maintainer: Dung CarSplit Project
 Author: dungngocle1994hb-cmyk
 Section: Tweaks
 Depends: mobilesubstrate
