@@ -1,37 +1,50 @@
-# DualPane
+# Dung CarSplit (DualPane repository)
 
-An independent CarPlay split-screen tweak project.
+Experimental rootless tweak project for researching a two-pane CarPlay interface.
 
-## Target device
+## Target configuration
 
-- iPhone 7 (iPhone9,3)
-- iOS 15.8.8
-- Dopamine Rootless
-- CarBridge installed
-- Intended use: two CarPlay apps side-by-side (initial target: YouTube + Vietmap)
+- Device: iPhone 7 (arm64)
+- iOS: 15.8.8
+- Jailbreak: Dopamine Rootless
+- CarBridge: installed by the device owner
+- Intended apps: YouTube + Vietmap
+- Debian package: com.dung.carsplit
 
-## Current status
+## Current status — prototype, not a working split-screen release
 
-**Repository/bootstrap stage — not installable yet.**
+The current code contains:
+- A reusable UIKit two-column layout view (DPSplitContainerView).
+- A diagnostic tweak that logs process, scene, and display information.
+- A Rootless Theos build configuration.
+- An APT repository publishing workflow.
 
-This repository currently contains the project documentation and APT publishing scaffold. It does not yet contain a working CarPlay split-screen implementation or a release `.deb`. Do not add this repository to Sileo expecting an installable tweak until a tested package has been published.
+It does **not** yet launch, embed, or host YouTube and Vietmap as two independent CarPlay apps. The layout class only arranges two UIView instances supplied by a host; it cannot attach another app's private window or bypass CarPlay's app/scene restrictions. No installable release is published yet.
 
-## Planned release pipeline
+The next engineering step is to collect device logs while CarPlay and CarBridge are connected, identify the actual CarPlay host process and scene ownership, then design a supported integration point. Do not treat a successful compile as proof that split-screen works.
 
-1. Implement and test the CarPlay scene/window integration on the target iPhone.
-2. Build a rootless `iphoneos-arm64` package with Theos.
-3. Generate the APT `Packages`, `Packages.bz2`, and `Release` indexes.
-4. Publish the repository through GitHub Pages.
-5. Test adding the published URL in Sileo.
+## Build
 
-Theos rootless builds install under `/var/jb` and use the `iphoneos-arm64` package architecture. See the [Theos rootless documentation](https://theos.dev/docs/rootless).
+    make clean
+    make package THEOS_PACKAGE_SCHEME=rootless
 
-## Planned Sileo source URL
+The resulting Debian package is normally written under .theos/obj/ or the project package output directory, depending on the installed Theos version. Verify the generated file and package metadata before copying it to debs/.
 
-`https://dungngocle1994hb-cmyk.github.io/DualPane/`
+## APT repository
 
-This URL is a target only; it is not live until GitHub Pages is configured and a valid APT repository is published.
+After placing a tested .deb in debs/:
+
+    sudo apt-get update
+    sudo apt-get install -y dpkg-dev bzip2
+    bash scripts/build-apt-repo.sh
+
+The GitHub Actions workflow publishes the repository when the APT files, index page, or debs/** change. Configure GitHub Pages to use GitHub Actions.
+
+Planned Sileo source URL:
+https://dungngocle1994hb-cmyk.github.io/DualPane/
+
+This URL is not ready for installation until Pages is enabled and a tested package has been published.
 
 ## Safety
 
-Video playback should only be used while the vehicle is parked safely. The project is independent and is not affiliated with Apple or CarBridge.
+Only test video playback while parked. This independent community project is not affiliated with Apple, YouTube, Vietmap, or CarBridge.
